@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mundo Viajero - Agencia de Viajes Premium | Descubre el Mundo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f5576c;
+            --light: #f9f9f9;
+            --dark: #333;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+        
+        header h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+            animation: slideDown 0.8s ease-out;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        header p {
+            font-size: 1.4em;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+            margin-bottom: 20px;
+        }
+        
+        .header-subtitle {
+            font-size: 1em;
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-header {
+            background: rgba(255,255,255,0.2);
+            padding: 12px 30px;
+            border-radius: 30px;
+            display: inline-block;
+            margin-top: 20px;
+            border: 2px solid white;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-header:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* NAVEGACIÓN */
+        nav {
+            background-color: rgba(51, 51, 51, 0.98);
+            padding: 18px 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            position: relative;
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* CONTENEDOR */
+        .contenedor {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        /* TÍTULOS DE SECCIÓN */
+        .seccion-titulo {
+            text-align: center;
+            font-size: 3.2em;
+            color: var(--primary);
+            margin: 80px 0 50px;
+            padding-bottom: 30px;
+            border-bottom: 4px solid var(--primary);
+            position: relative;
+            animation: titleFadeIn 0.8s ease-out;
+        }
+        
+        @keyframes titleFadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .seccion-titulo::before {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        /* BANNER PROMOCIONAL */
+        .banner-promo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 50px 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 50px 0;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            animation: bounceIn 0.8s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { opacity: 0; transform: scale(0.9); }
+            50% { transform: scale(1.02); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        
+        .banner-promo h3 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .banner-promo p {
+            font-size: 1.2em;
+            margin: 12px 0;
+            opacity: 0.97;
+        }
+        
+        .banner-descuento {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        /* SECCIÓN "POR QUÉ ELEGIRNOS" */
+        .caracteristicas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+        
+        .caracteristica {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.4s;
+            border-top: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .caracteristica::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+        
+        .caracteristica:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .caracteristica:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+        
+        .caracteristica-icono {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: iconPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes iconPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .caracteristica h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4em;
+        }
+        
+        .caracteristica p {
+            color: #666;
+            font-size: 0.98em;
+            line-height: 1.7;
+        }
+        
+        /* GRID DE DESTINOS */
+        .destinos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            margin: 50px 0;
+        }
+        
+        .destino {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .destino:hover {
+            transform: translateY(-18px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0,0,0,0.2);
+        }
+        
+        .destino-imagen {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .destino-imagen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.15);
+            transition: background 0.4s;
+        }
+        
+        .destino:hover .destino-imagen::after {
+            background: rgba(0,0,0,0.35);
+        }
+        
+        .destino-contenido {
+            padding: 30px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .destino h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 2em;
+        }
+        
+        .destino > p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+        
+        .destino-info {
+            font-size: 0.95em;
+            color: #666;
+            margin: 15px 0;
+            padding: 12px 0 12px 15px;
+            border-left: 4px solid var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 3px;
+            transition: all 0.3s;
+        }
+        
+        .destino-info:hover {
+            background: rgba(102, 126, 234, 0.1);
+            padding-left: 20px;
+        }
+        
+        .destino-info strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+        
+        .destino-precio {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 1.3em;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .destino-valoracion {
+            color: #ffc107;
+            margin: 15px 0;
+            font-size: 1em;
+            font-weight: 600;
+        }
+        
+        /* SECCIÓN PAQUETES ESPECIALES */
+        .paquetes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .paquete {
+            background: linear-gradient(135deg, #f5f7fa 0%, white 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .paquete::before {
+            content: 'POPULAR';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: bold;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .paquete:hover::before {
+            opacity: 1;
+        }
+        
+        .paquete:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+        
+        .paquete h3 {
+            color: var(--primary);
+            font-size: 1.6em;
+            margin-bottom: 15px;
+        }
+        
+        .paquete-precio {
+            font-size: 2.2em;
+            color: var(--accent);
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .paquete-desc {
+            color: #666;
+            margin: 15px 0;
+            line-height: 1.6;
+        }
+        
+        .paquete-items {
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .paquete-item {
+            margin: 8px 0;
+            color: #555;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .paquete-item::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* BOTONES */
+        .boton {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.3s;
+            width: 100%;
+            font-size: 1.05em;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .boton::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        
+        .boton:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+        
+        .boton:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5);
+        }
+        
+        .boton:active {
+            transform: translateY(-1px);
+        }
+        
+        /* SECCIÓN TESTIMONIOS */
+        .testimonios {
+            background: linear-gradient(135deg, var(--light) 0%, white 100%);
+            padding: 50px 30px;
+            border-radius: 15px;
+            margin: 50px 0;
+        }
+        
+        .testimonios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .testimonio {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--accent);
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .testimonio:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .testimonio-estrella {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            letter-spacing: 2px;
+        }
+        
+        .testimonio-texto {
+            color: #666;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.8;
+            font-size: 0.98em;
+        }
+        
+        .testimonio-autor {
+            font-weight: 700;
+            color: var(--primary);
+            font-style: normal;
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonio-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 12px;
+        }
+        
+        /* SECCIÓN BLOG/CONSEJOS */
+        .consejos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        
+        .consejo {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .consejo-header {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3em;
+        }
+        
+        .consejo-content {
+            padding: 25px;
+        }
+        
+        .consejo h3 {
+            color: var(--primary);
+            margin-bottom: 12px;
+            font-size: 1.3em;
+        }
+        
+        .consejo p {
+            color: #666;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .consejo:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        /* SECCIÓN CONTACTO */
+        .contacto {
+            background: linear-gradient(135deg, #f9f9f9 0%, #e9e9e9 100%);
+            padding: 50px;
+            border-radius: 15px;
+            margin: 50px 0;
+            border-left: 6px solid var(--accent);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+        }
+        
+        .contacto h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2.2em;
+        }
+        
+        .contacto > p {
+            color: #555;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            line-height: 1.8;
+        }
+        
+        .contacto-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-top: 35px;
+        }
+        
+        .contacto-item {
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .contacto-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        
+        .contacto-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .contacto-item p {
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        /* FORMULARIO DE CONTACTO */
+        .formulario-contacto {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            margin-top: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .formulario-contacto h4 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+        
+        .form-grupo {
+            margin-bottom: 25px;
+        }
+        
+        .form-grupo label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-grupo input,
+        .form-grupo textarea {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Segoe UI', sans-serif;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        
+        .form-grupo input:focus,
+        .form-grupo textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(102, 126, 234, 0.05);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .form-grupo textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+            margin-top: 80px;
+        }
+        
+        footer h3 {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+        }
+        
+        footer p {
+            margin: 12px 0;
+            opacity: 0.9;
+            font-size: 0.98em;
+        }
+        
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        
+        .footer-links a {
+            font-weight: 600;
+        }
+        
+        .redes-sociales {
+            margin: 30px 0;
+        }
+        
+        .redes-sociales a {
+            display: inline-block;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+            transition: all 0.3s;
+            font-size: 1.3em;
+        }
+        
+        .redes-sociales a:hover {
+            background: var(--accent);
+            transform: translateY(-5px);
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5em;
+            }
+            
+            header p {
+                font-size: 1.1em;
+            }
+            
+            .seccion-titulo {
+                font-size: 2.2em;
+            }
+            
+            nav a {
+                margin: 0 12px;
+                font-size: 0.9em;
+            }
+            
+            .destinos-grid, .paquetes-grid, .consejos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .caracteristicas {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+            
+            .footer-links {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>✈️ Mundo Viajero</h1>
+        <p>Tu puerta al mundo - Descubre destinos extraordinarios</p>
+        <p class="header-subtitle">Viajes diseñados a tu medida con los mejores precios garantizados</p>
+        <button class="cta-header">Explorar Destinos Ahora</button>
+    </header>
+    
+    <nav>
+        <a href="#porque-nosotros">¿Por Qué Nosotros?</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#paquetes">Paquetes</a>
+        <a href="#consejos">Consejos</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    
+    <div class="contenedor">
+        <!-- BANNER PROMOCIONAL -->
+        <div class="banner-promo">
+            <h3>🎉 OFERTA ESPECIAL MARZO 2026 🎉</h3>
+            <div class="banner-descuento">¡DESCUENTO EXTRAORDINARIO DEL 40%!</div>
+            <p>✨ 40% de descuento en todos los paquetes</p>
+            <p>✨ Vuelos internacionales incluidos SIN costo adicional</p>
+            <p>✨ Seguro de viaje de 5 estrellas completamente GRATIS</p>
+            <p>✨ Cancelación sin penalidad hasta 7 días antes</p>
+            <p>✨ Crédito de $200 USD para tours opcionales</p>
+            <button class="boton" style="background: white; color: #764ba2; border: 2px solid white; margin-top: 25px; width: auto; display: inline-block; padding: 15px 50px;">RESERVAR AHORA 🚀</button>
+        </div>
+        
+        <!-- SECCIÓN POR QUÉ NOSOTROS -->
+        <section id="porque-nosotros">
+            <h2 class="seccion-titulo">¿Por Qué Elegirnos?</h2>
+            <div class="caracteristicas">
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🏆</div>
+                    <h3>Experiencia Verificada</h3>
+                    <p>Más de 28 años ofreciendo viajes extraordinarios a más de 500,000 clientes felices en 150+ países.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">💰</div>
+                    <h3>Mejores Precios Garantizados</h3>
+                    <p>Garantizamos los precios más bajos del mercado. Si encuentras algo más barato, ¡lo igualamos y damos un 10% de descuento!</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🛡️</div>
+                    <h3>Seguridad y Protección Total</h3>
+                    <p>Todos los paquetes incluyen seguros completos, protección de emergencias y garantía de reembolso si algo no está bien.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">👥</div>
+                    <h3>Atención Experta 24/7</h3>
+                    <p>Equipo especializado disponible 24 horas al día, 7 días a la semana en tu idioma para cualquier emergencia o duda.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🌍</div>
+                    <h3>Destinos Exclusivos</h3>
+                    <p>Acceso a experiencias VIP, tours exclusivos y destinos únicos que no encontrarás en otras agencias de viajes.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">⭐</div>
+                    <h3>Satisfacción Garantizada al 100%</h3>
+                    <p>Si no quedas completamente satisfecho, devolvemos el 100% de tu dinero sin preguntas en los primeros 30 días.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN DESTINOS -->
+        <section id="destinos">
+            <h2 class="seccion-titulo">Nuestros Destinos Más Populares</h2>
+            
+            <div class="destinos-grid">
+                <div class="destino">
+                    <div class="destino-imagen">🗼</div>
+                    <div class="destino-contenido">
+                        <h2>París, Francia</h2>
+                        <p>Descubre la magia de la ciudad del amor con sus iconos mundiales, gastronomía de clase mundial y paisajes de ensueño.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ 4.9/5 (2,450 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Torre Eiffel, Louvre, Notre Dame, Sacré-Cœur, Versalles
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Abril-Octubre (clima perfecto)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 12-24°C promedio
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Gourmet francés, vinos finos, quesos artesanales
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, hotel 4 estrellas, tours con guía experto
+                        </div>
+                        
+                        <div class="destino-precio">Desde $100 USD (7 días)</div>
+                        <button class="boton">Reservar Paris Ahora</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🏯</div>
+                    <div class="destino-contenido">
+                        <h2>Tokio, Japón</h2>
+                        <p>Vive la fusión perfecta entre tradición milenaria y tecnología futurista en el corazón de la modernidad oriental.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ 4.9/5 (1,890 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Templo Senso-ji, Torre de Tokio, Cruzamiento Shibuya, Monte Fuji
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Marzo-Mayo y Septiembre-Noviembre
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 10-28°C (primavera con cerezo)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Sushi, ramen, tempura, kaiseki premium
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, hotel 5 estrellas, JR Pass ilimitado
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,299 USD (10 días)</div>
+                        <button class="boton">Reservar Tokio Ahora</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">⛰️</div>
+                    <div class="destino-contenido">
+                        <h2>Machu Picchu, Perú</h2>
+                        <p>Vive la experiencia de una de las Nuevas Maravillas del Mundo, una ciudadela inca suspendida entre las nubes.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ 4.9/5 (3,200 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Ciudadela Inca, Camino Inca, Cusco colonial, Valle Sagrado
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Mayo-Septiembre (estación seca)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 5-20°C (noches frías)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Auténtica comida peruana, quinoa, ceviche
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, acclimatación, guía arqueólogo experto
+                        </div>
+                        
+                        <div class="destino-precio">Desde $699 USD (8 días)</div>
+                        <button class="boton">Reservar Peru Ahora</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🏝️</div>
+                    <div class="destino-contenido">
+                        <h2>Maldivas</h2>
+                        <p>Vive el paraíso tropical con playas de arena blanca, aguas cristalinas y resorts de lujo sin comparación.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ 4.9/5 (2,100 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Snorkel/Buceo de clase mundial, Spas de lujo, Playas privadas
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Noviembre-Marzo (estación seca)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 24-30°C (tropical perfecto)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Cocina asiática fusión, pescado fresco diario
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, resort all-inclusive, actividades acuáticas
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,599 USD (6 días)</div>
+                        <button class="boton">Reservar Maldivas Ahora</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🕌</div>
+                    <div class="destino-contenido">
+                        <h2>Estambul, Turquía</h2>
+                        <p>Conecta Oriente y Occidente en una ciudad fascinante donde milenios de historia conviven con la vida moderna.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐ 4.8/5 (1,650 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Mezquita Azul, Hagia Sofía, Gran Bazar, Palacio Topkapi
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Abril-Mayo y Septiembre-Octubre
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 15-27°C (primavera y otoño ideales)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Kebab tradicional, meze, baklava, café turco
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, hotel boutique, crucero por el Bósforo
+                        </div>
+                        
+                        <div class="destino-precio">Desde $599 USD (5 días)</div>
+                        <button class="boton">Reservar Istanbul Ahora</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🗽</div>
+                    <div class="destino-contenido">
+                        <h2>Nueva York, USA</h2>
+                        <p>Experimenta la metrópolis que nunca duerme con sus rascacielos icónicos, arte de clase mundial y energía sin fin.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ 4.8/5 (2,800 reseñas verificadas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones:</strong> Estatua Libertad, Times Square, Central Park, Met Museum
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Septiembre-Noviembre y Marzo-Mayo
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Temperatura:</strong> 5-25°C (otoño e primavera)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Cosmopolita, pizzería neoyorquina, restaurantes Michelin
+                        </div>
+                        <div class="destino-info">
+                            <strong>🎫 Incluye:</strong> Vuelo, hotel Midtown, tour de Broadway
+                        </div>
+                        
+                        <div class="destino-precio">Desde $899 USD (6 días)</div>
+                        <button class="boton">Reservar NY Ahora</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN PAQUETES ESPECIALES -->
+        <section id="paquetes">
+            <h2 class="seccion-titulo">Paquetes Todo Incluido</h2>
+            
+            <div class="paquetes-grid">
+                <div class="paquete">
+                    <h3>🌙 Luna de Miel</h3>
+                    <p class="paquete-desc">Paquete romántico perfecto para parejas</p>
+                    <div class="paquete-precio">$2,999</div>
+                    <p style="color: #999; font-size: 0.9em;">7 días para 2 personas</p>
+                    <div class="paquete-items">
+                        <div class="paquete-item">Vuelo de clase ejecutiva</div>
+                        <div class="paquete-item">Resort 5 estrellas frente al mar</div>
+                        <div class="paquete-item">Cenas románticas incluidas</div>
+                        <div class="paquete-item">Spa parejas de día completo</div>
+                        <div class="paquete-item">Tour privado con guía experto</div>
+                        <div class="paquete-item">Seguro de viaje de lujo</div>
+                    </div>
+                    <button class="boton">Seleccionar Luna de Miel</button>
+                </div>
+                
+                <div class="paquete">
+                    <h3>👨‍👩‍👧‍👦 Familias</h3>
+                    <p class="paquete-desc">Vacaciones divertidas para toda la familia</p>
+                    <div class="paquete-precio">$3,499</div>
+                    <p style="color: #999; font-size: 0.9em;">10 días para 4 personas</p>
+                    <div class="paquete-items">
+                        <div class="paquete-item">Vuelos para toda la familia</div>
+                        <div class="paquete-item">Hotel con piscina y actividades</div>
+                        <div class="paquete-item">Tours adaptados para niños</div>
+                        <div class="paquete-item">Entretenimiento infantil gratis</div>
+                        <div class="paquete-item">Actividades acuáticas incluidas</div>
+                        <div class="paquete-item">Crédito para compras</div>
+                    </div>
+                    <button class="boton">Seleccionar Familia</button>
+                </div>
+                
+                <div class="paquete">
+                    <h3>🎒 Mochileros</h3>
+                    <p class="paquete-desc">Aventura económica para exploradores</p>
+                    <div class="paquete-precio">$899</div>
+                    <p style="color: #999; font-size: 0.9em;">14 días para 1 persona</p>
+                    <div class="paquete-items">
+                        <div class="paquete-item">Vuelo internacional</div>
+                        <div class="paquete-item">Hospedaje en hostales selectos</div>
+                        <div class="paquete-item">Tours grupales diarios</div>
+                        <div class="paquete-item">Desayuno incluido</div>
+                        <div class="paquete-item">Viajes entre ciudades</div>
+                        <div class="paquete-item">Comunidad de viajeros</div>
+                    </div>
+                    <button class="boton">Seleccionar Mochila</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN CONSEJOS Y TIPS -->
+        <section id="consejos">
+            <h2 class="seccion-titulo">Consejos de Viaje y Tips Expertos</h2>
+            
+            <div class="consejos-grid">
+                <div class="consejo">
+                    <div class="consejo-header">📋</div>
+                    <div class="consejo-content">
+                        <h3>Cómo Empacar Inteligentemente</h3>
+                        <p>Descubre técnicas profesionales para empacar menos y llevar más. Nuestros expertos comparten sus secretos para viajes cómodos y sin pesar exceso de equipaje.</p>
+                    </div>
+                </div>
+                
+                <div class="consejo">
+                    <div class="consejo-header">🍴</div>
+                    <div class="consejo-content">
+                        <h3>Gastronomía Local Auténtica</h3>
+                        <p>Aprende a encontrar los mejores restaurantes locales y platos auténticos. Guía completa para disfrutar la verdadera comida del destino sin gastar de más.</p>
+                    </div>
+                </div>
+                
+                <div class="consejo">
+                    <div class="consejo-header">💵</div>
+                    <div class="consejo-content">
+                        <h3>Presupuesto y Dinero Inteligente</h3>
+                        <p>Estrategias para ahorrar dinero en viajes sin sacrificar calidad. Descubre cuándo viajar, dónde cambiar moneda y cómo evitar gastos innecesarios.</p>
+                    </div>
+                </div>
+                
+                <div class="consejo">
+                    <div class="consejo-header">🗺️</div>
+                    <div class="consejo-content">
+                        <h3>Navegación y Transporte</h3>
+                        <p>Domina el sistema de transporte público de cualquier ciudad. Apps útiles, pases de transporte y rutas eficientes para explorar sin estrés.</p>
+                    </div>
+                </div>
+                
+                <div class="consejo">
+                    <div class="consejo-header">📸</div>
+                    <div class="consejo-content">
+                        <h3>Fotografía de Viajes Profesional</h3>
+                        <p>Técnicas y tips para capturar recuerdos increíbles. Desde configuración de cámara hasta composición, aprende a fotografiar como profesional.</p>
+                    </div>
+                </div>
+                
+                <div class="consejo">
+                    <div class="consejo-header">🏥</div>
+                    <div class="consejo-content">
+                        <h3>Salud y Seguridad en el Viaje</h3>
+                        <p>Todo lo que necesitas saber sobre vacunas, seguro médico y prevención. Viaja tranquilo con nuestra completa guía de salud y seguridad.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN TESTIMONIOS -->
+        <section id="testimonios" class="testimonios">
+            <h2 class="seccion-titulo">Lo Que Nuestros Viajeros Dicen</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Mundo Viajero me hizo cumplir mi sueño de viajar a París. Todo fue perfecto: vuelos, hotel, tours. El equipo fue atentísimo en cada momento. ¡Mi luna de miel fue inolvidable!"</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">MC</div>
+                        <div>María y Carlos, Madrid</div>
+                    </div>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Llevé a toda mi familia a Maldivas. Los niños pasaron el mejor tiempo de sus vidas. El resort fue fantástico y el personal de la agencia resolvió todo impecablemente."</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">JR</div>
+                        <div>Jorge Rodríguez, Barcelona</div>
+                    </div>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Subir a Machu Picchu fue la experiencia más emocionante de mi vida. El guía arqueólogo fue extraordinario. La agencia cuidó cada detalle con profesionalismo absoluto."</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">AM</div>
+                        <div>Ana Martínez, Valencia</div>
+                    </div>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Japón superó todas mis expectativas. La combinación de templos antiguos, tecnología futurista y gastronomía increíble fue mágica. Volveré a viajar con ellos pronto."</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">PR</div>
+                        <div>Pedro Ruiz, Sevilla</div>
+                    </div>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Nueva York fue alucinante. Los precios eran los mejores que encontré y obtuve más servicios. El equipo 24/7 fue muy útil cuando extraviamos una maleta."</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">IT</div>
+                        <div>Isabel Torres, Bilbao</div>
+                    </div>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Estambul fue mágico. Cada tour estaba perfectamente organizado. Comimos de maravilla y conocimos lugares que no hubiera encontrado sin la agencia. ¡Altamente recomendado!"</p>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">RD</div>
+                        <div>Roberto Díaz, Málaga</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+            <div class="contacto">
+                <h3>✉️ Contacta Con Nosotros</h3>
+                <p>¿Tienes preguntas sobre algún destino? ¿Quieres un paquete personalizado? Nuestro equipo de especialistas está aquí para diseñar el viaje de tus sueños. Disponibles 24 horas, 7 días a la semana.</p>
+                
+                <div class="contacto-info">
+                    <div class="contacto-item">
+                        <strong>📞 Teléfono</strong>
+                        <p>+34 91 XXXXX</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">Disponible 24/7</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>📧 Email Principal</strong>
+                        <p>info@mundoviajero.com</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">Respuesta en máx 1 hora</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>📍 Oficina Central</strong>
+                        <p>Calle Principal 123</p>
+                        <p>28001 Madrid, España</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>🕐 Horario de Atención</strong>
+                        <p>Lunes-Viernes: 8:00-21:00</p>
+                        <p>Sábado-Domingo: 9:00-20:00</p>
+                    </div>
+                </div>
+                
+                <div class="formulario-contacto">
+                    <h4>📝 Envíanos Tu Consulta</h4>
+                    <form>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-grupo">
+                                <label for="nombre">Nombre Completo *</label>
+                                <input type="text" id="nombre" name="nombre" required>
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="email">Correo Electrónico *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                            <div class="form-grupo">
+                                <label for="telefono">Teléfono</label>
+                                <input type="tel" id="telefono" name="telefono">
+                            </div>
+                            
+                            <div class="form-grupo">
+                                <label for="destino">Destino de Interés *</label>
+                                <input type="text" id="destino" name="destino" placeholder="Ej: París, Maldivas..." required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="mensaje">Cuéntanos Tu Idea de Viaje *</label>
+                            <textarea id="mensaje" name="mensaje" required placeholder="¿Cuáles son tus fechas? ¿Cuántas personas? ¿Qué tipo de experiencias buscas?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="boton">Enviar Mi Consulta</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <h3>🌍 Mundo Viajero</h3>
+        <p>Tu Compañía de Viajes de Confianza desde 1998</p>
+        
+        <div class="footer-links">
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Términos y Condiciones</a>
+            <a href="#">Política de Cancelación</a>
+            <a href="#">Blog de Viajes</a>
+            <a href="#">Trabaja Con Nosotros</a>
+        </div>
+        
+        <div class="redes-sociales">
+            <a href="#" title="Facebook">f</a>
+            <a href="#" title="Instagram">📷</a>
+            <a href="#" title="Twitter">𝕏</a>
+            <a href="#" title="YouTube">▶</a>
+        </div>
+        
+        <p>&copy; 2026 Mundo Viajero. Todos los derechos reservados.</p>
+        <p style="opacity: 0.7; font-size: 0.9em; margin-top: 20px;">Licencia de Operador: ES-2026-VIAJ-001 | Asegurado con Lloyd's de Londres | Certificado IATA</p>
+    </footer>
+</body>
+    
+    <nav>
+        <a href="#porque-nosotros">¿Por Qué Nosotros?</a>
+        <a href="#destinos">Destinos</a>
+        <a href="#testimonios">Testimonios</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    
+    <div class="contenedor">
+        <!-- BANNER PROMOCIONAL -->
+        <div class="banner-promo">
+            <h3>🎉 OFERTA ESPECIAL MARZO 2026 🎉</h3>
+            <p>✨ Descuento del 30% en todos los paquetes</p>
+            <p>✨ Vuelos incluidos gratis en reservas de más de 5 días</p>
+            <p>✨ Seguro de viaje completo sin costo adicional</p>
+            <button class="boton" style="background: white; color: #764ba2; border: 2px solid white; margin-top: 20px;">RESERVAR AHORA</button>
+        </div>
+        
+        <!-- SECCIÓN POR QUÉ NOSOTROS -->
+        <section id="porque-nosotros">
+            <h2 class="seccion-titulo">¿Por Qué Elegirnos?</h2>
+            <div class="caracteristicas">
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🏆</div>
+                    <h3>Experiencia Garantizada</h3>
+                    <p>Más de 25 años ofreciendo viajes inolvidables a millones de clientes satisfechos en todo el mundo.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">💰</div>
+                    <h3>Mejores Precios</h3>
+                    <p>Garantizamos los mejores precios del mercado. Si encuentras algo más barato, ¡lo igualamos!</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🛡️</div>
+                    <h3>Seguridad Total</h3>
+                    <p>Todos nuestros paquetes incluyen seguros de viaje completos y protección total de tu inversión.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">👥</div>
+                    <h3>Atención Personal</h3>
+                    <p>Equipo especializado disponible 24/7 para resolver todas tus dudas y necesidades durante el viaje.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">🌍</div>
+                    <h3>Destinos Únicos</h3>
+                    <p>Acceso exclusivo a destinos especiales y experiencias que no encontrarás en otras agencias.</p>
+                </div>
+                
+                <div class="caracteristica">
+                    <div class="caracteristica-icono">⭐</div>
+                    <h3>Satisfacción Garantizada</h3>
+                    <p>Si no quedas completamente satisfecho, devolvemos tu dinero sin hacer preguntas.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN DESTINOS -->
+        <section id="destinos">
+            <h2 class="seccion-titulo">Destinos Más Populares</h2>
+            
+            <div class="destinos-grid">
+                <div class="destino">
+                    <div class="destino-imagen">🗼</div>
+                    <div class="destino-contenido">
+                        <h2>París, Francia</h2>
+                        <p>La ciudad de la luz ofrece un encanto incomparable con sus monumentos históricos, gastronomía de clase mundial y romance en cada esquina.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ (4.9/5 - 2,450 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Torre Eiffel, Museo Louvre, Catedral de Notre Dame, Arco del Triunfo, Sacré-Cœur
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Abril - Octubre
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Moderado, primavera y otoño ideales
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Cocina francesa gourmet, vinos finos, quesos artesanales
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,200 USD (7 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🏯</div>
+                    <div class="destino-contenido">
+                        <h2>Tokio, Japón</h2>
+                        <p>Una fascinante mezcla de tradición milenaria y tecnología futurista en el epicentro de la modernidad oriental.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ (4.8/5 - 1,890 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Templo Senso-ji, Tokyo Tower, Cruzamiento de Shibuya, Montaña Fuji
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Marzo - Mayo, Septiembre - Noviembre
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Subtropical, primavera con flores de cerezo
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Sushi fresco, ramen artesanal, tempura, sake premium
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,500 USD (10 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">⛰️</div>
+                    <div class="destino-contenido">
+                        <h2>Machu Picchu, Perú</h2>
+                        <p>La ciudadela inca más famosa del mundo, suspendida entre las nubes de los Andes, es una maravilla arqueológica.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ (4.9/5 - 3,200 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Ciudadela Inca, Camino Inca, Cusco colonial, Valle Sagrado
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Mayo - Septiembre (estación seca)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Montañoso, fresco en altitud
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Comida peruana auténtica, quinoa, papas nativas, ceviche
+                        </div>
+                        
+                        <div class="destino-precio">Desde $950 USD (8 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🏝️</div>
+                    <div class="destino-contenido">
+                        <h2>Maldivas</h2>
+                        <p>Paraíso tropical con playas de arena blanca, agua cristalina y resorts de lujo para una experiencia inolvidable.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ (4.9/5 - 2,100 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Snorkel y buceo de clase mundial, spas de lujo, playas privadas
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Noviembre - Marzo (estación seca)
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Tropical cálido, aguas turquesas durante todo el año
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Cocina asiática fusión, pescado fresco, platos coralinos
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,800 USD (6 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🕌</div>
+                    <div class="destino-contenido">
+                        <h2>Estambul, Turquía</h2>
+                        <p>El fascinante puente entre Europa y Asia, donde la historia milenaria convive con la vibrante vida moderna.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐ (4.7/5 - 1,650 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Mezquita Azul, Hagia Sofía, Bazar del Gran Bazar, Palacio Topkapi
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Abril - Mayo, Septiembre - Octubre
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Mediterráneo templado, primavera y otoño perfectos
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Kebab tradicional, meze, té turco, baklava, helado Turco
+                        </div>
+                        
+                        <div class="destino-precio">Desde $850 USD (5 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+                
+                <div class="destino">
+                    <div class="destino-imagen">🗽</div>
+                    <div class="destino-contenido">
+                        <h2>Nueva York, USA</h2>
+                        <p>La metrópolis que nunca duerme ofrece rascacielos icónicos, arte de clase mundial y vida nocturna sin igual.</p>
+                        
+                        <div class="destino-valoracion">⭐⭐⭐⭐⭐ (4.8/5 - 2,800 reseñas)</div>
+                        
+                        <div class="destino-info">
+                            <strong>🏛️ Atracciones principales:</strong> Estatua de la Libertad, Times Square, Central Park, Museo Metropolitano
+                        </div>
+                        <div class="destino-info">
+                            <strong>📅 Mejor época:</strong> Septiembre - Noviembre, Marzo - Mayo
+                        </div>
+                        <div class="destino-info">
+                            <strong>🌡️ Clima:</strong> Continental, otoño e primavera ideales
+                        </div>
+                        <div class="destino-info">
+                            <strong>🍽️ Gastronomía:</strong> Cocina cosmopolita, bagels neoyorquinos, pizza, restaurantes de lujo
+                        </div>
+                        
+                        <div class="destino-precio">Desde $1,100 USD (6 días)</div>
+                        <button class="boton">Reservar Este Viaje</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN TESTIMONIOS -->
+        <section id="testimonios" class="testimonios">
+            <h2 class="seccion-titulo">Lo Que Dicen Nuestros Clientes</h2>
+            <div class="testimonios-grid">
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"El viaje a París fue absolutamente perfecto. Cada detalle fue cuidado, desde los hoteles hasta las excursiones. Mundo Viajero hizo que nuestro sueño se hiciera realidad. ¡Volveremos a viajar con ellos!"</p>
+                    <p class="testimonio-autor">- María González, Madrid</p>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Nuestra familia disfrutó enormemente del paquete a Maldivas. Las playas fueron espectaculares y el resort excedió nuestras expectativas. El servicio de atención fue impecable. ¡Recomendamos Mundo Viajero!"</p>
+                    <p class="testimonio-autor">- Carlos López, Barcelona</p>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Viajar a Machu Picchu fue la experiencia más emocionante de mi vida. El guía fue excelente, el itinerario perfecto y todo estuvo organizado con precisión. ¡Gracias Mundo Viajero por los mejores recuerdos!"</p>
+                    <p class="testimonio-autor">- Ana Martínez, Valencia</p>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"El viaje a Japón fue fascinante. La combinación perfecta entre lo antiguo y lo moderno. Los hoteles eran fantásticos y la gastronomía increíble. ¡Definitivamente volveré a viajar!"</p>
+                    <p class="testimonio-autor">- Pedro Ruiz, Sevilla</p>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Nueva York superó todas mis expectativas. Los guías fueron amables y conocedores, los hoteles confortables y los precios muy competitivos. ¡Excelente agencia!"</p>
+                    <p class="testimonio-autor">- Isabel Torres, Bilbao</p>
+                </div>
+                
+                <div class="testimonio">
+                    <div class="testimonio-estrella">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonio-texto">"Estambul fue mágico. La historia, la cultura, la comida... todo perfecto. El equipo de Mundo Viajero estuvo disponible 24/7 para cualquier necesidad. Gracias por hacer que nuestro viaje fuera inolvidable."</p>
+                    <p class="testimonio-autor">- Roberto Díaz, Málaga</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN CONTACTO -->
+        <section id="contacto">
+            <div class="contacto">
+                <h3>✉️ Contacta Con Nosotros</h3>
+                <p>¿Tiene preguntas o desea información sobre alguno de nuestros destinos? Nuestro equipo especializado está aquí para ayudarlo a planificar el viaje perfecto. Nos encanta conectar a los viajeros con sus próximas grandes aventuras.</p>
+                
+                <div class="contacto-info">
+                    <div class="contacto-item">
+                        <strong>📞 Teléfono</strong>
+                        <p>+56 9 9212 2704</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">Disponible 24/7</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>📧 Email Principal</strong>
+                        <p>info@mundoviajero.com</p>
+                        <p style="font-size: 0.9em; opacity: 0.8;">Respuesta en 2 horas</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>📍 Oficina Central</strong>
+                        <p>Calle Principal 123</p>
+                        <p>28001 Madrid, España</p>
+                    </div>
+                    <div class="contacto-item">
+                        <strong>🕐 Horario de Atención</strong>
+                        <p>Lunes - Viernes: 9:00 - 20:00</p>
+                        <p>Sábado - Domingo: 10:00 - 18:00</p>
+                    </div>
+                </div>
+                
+                <div class="formulario-contacto">
+                    <h4>📝 Envíanos tu Consulta</h4>
+                    <form>
+                        <div class="form-grupo">
+                            <label for="nombre">Nombre Completo *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="email">Correo Electrónico *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" name="telefono">
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="destino">Destino de Interés *</label>
+                            <input type="text" id="destino" name="destino" placeholder="Ej: París, Maldivas..." required>
+                        </div>
+                        
+                        <div class="form-grupo">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" name="mensaje" required placeholder="Cuéntanos sobre tu viaje ideal..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="boton">Enviar Consulta</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <h3 style="margin-bottom: 20px;">🌍 Mundo Viajero - Tu Compañía de Viajes de Confianza</h3>
+        <p>&copy; 2026 Mundo Viajero. Todos los derechos reservados.</p>
+        <p>Síguenos en redes sociales: <a href="#">Facebook</a> | <a href="#">Instagram</a> | <a href="#">Twitter</a> | <a href="#">TikTok</a></p>
+        <p><a href="#">Política de Privacidad</a> | <a href="#">Términos y Condiciones</a> | <a href="#">Política de Cancelación</a></p>
+        <p style="margin-top: 20px; opacity: 0.7; font-size: 0.9em;">Licencia de Operador Turístico: ES-2026-VIAJ-001 | Asegurado con Lloyd's de Londres</p>
+    </footer>
+</body>
+</html>
